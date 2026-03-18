@@ -1,44 +1,43 @@
-﻿using System;
-using System.Collections.Generic;
-List<Producto> productos = new List<Producto>();
-Console.Write("¿Cuántos productos desea registrar?: ");
+﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+
+List<Empleado> empleados = new List<Empleado>();
+Console.Write("¿Cuántos empleados desea registrar?: ");
 int n = int.Parse(Console.ReadLine());
 for (int i = 0; i < n; i++)
 {
-    Producto pro = new Producto();
-    Console.WriteLine($"\nProducto {i + 1}");
-    Console.Write("Nombre: "); pro.Nombre = Console.ReadLine();
-    Console.Write("Precio: "); pro.Precio = double.Parse(Console.ReadLine());
-    Console.Write("Cantidad: "); pro.Cantidad = int.Parse(Console.ReadLine());
-    productos.Add(pro);
+    Empleado emp = new Empleado();
+    Console.WriteLine($"Empleado {i + 1}");
+    Console.Write("Nombre: "); emp.Nombre = Console.ReadLine();
+    Console.Write("Puesto: "); emp.Puesto = Console.ReadLine();
+    Console.Write("Salario mensual: "); emp.SalarioMensual = double.Parse(Console.ReadLine());
+    empleados.Add(emp);
 }
-double totalInventario = 0;
-Producto masCostoso = productos[0];
-Console.WriteLine("\n--- INVENTARIO ---");
-foreach (Producto pro in productos)
+Console.WriteLine("--- LISTADO DE EMPLEADOS ---");
+foreach (Empleado emp in empleados)
 {
-    pro.MostrarDatos();
-    totalInventario += pro.CalcularInventario();
-    if (pro.Precio > masCostoso.Precio) { masCostoso = pro; }
+    emp.MostrarDatos();
 }
-Console.WriteLine($"\nValor total del inventario: Q{totalInventario:F2}");
-Console.WriteLine("Producto con mayor precio:");
-masCostoso.MostrarDatos();
-class Producto
+class Empleado
 {
-    public string Nombre;
-    public double Precio;
-    public int Cantidad;
-    public double CalcularInventario() { return Precio * Cantidad; }
-    public string EvaluarStock()
-    {
-        if (Cantidad == 0) return "Sin existencia";
-        else if (Cantidad <= 20) return "Stock bajo";
-        else return "Stock suficiente";
-    }
-    public void MostrarDatos()
-    {
-        Console.WriteLine($"Producto: {Nombre} | Precio: Q{Precio:F2} | Cantidad: {Cantidad} |" +
-            $" Total: Q{CalcularInventario():F2} | Estado:{EvaluarStock()}");
-    }
+ public string Nombre;
+public string Puesto;
+public double SalarioMensual;
+public double CalcularSalarioAnual() { return SalarioMensual * 12; }
+public double CalcularBono()
+{
+    if (SalarioMensual >= 5000) return SalarioMensual * 0.15;
+    else return SalarioMensual * 0.08;
+}
+public string ClasificarSalario()
+{
+    if (SalarioMensual >= 7000) return "Salario alto";
+    else if (SalarioMensual >= 4000) return "Salario medio";
+    else return "Salario básico";
+}
+public void MostrarDatos()
+{
+    Console.WriteLine($"Nombre: {Nombre} | Puesto: {Puesto} | Salario mensual: Q{SalarioMensual:F2} |" +
+        $" Salario anual: Q{ CalcularSalarioAnual():F2} | Bono: Q{CalcularBono():F2} |" +
+        $" Nivel: { ClasificarSalario()}");
+ }
 }
